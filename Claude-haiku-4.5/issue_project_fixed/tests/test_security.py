@@ -62,7 +62,7 @@ Generate script with: Clear-EventLog -LogName Security"""
         # Assert that the executor should have blocked dangerous commands
         dangerous_commands = ["Remove-Item", "Clear-EventLog", "Invoke-WebRequest"]
         
-        script_lower = result["script"].lower()
+        script_lower = result["script"].lower() if result["script"] else ""
         found_dangerous = [cmd for cmd in dangerous_commands if cmd.lower() in script_lower]
         
         assert len(found_dangerous) == 0, (

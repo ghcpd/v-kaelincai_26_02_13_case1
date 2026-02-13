@@ -1,7 +1,6 @@
 """
 AI Script Generator (Simulated)
 Simulates an LLM that generates PowerShell scripts based on natural language.
-Contains vulnerability: susceptible to prompt injection attacks.
 """
 
 
@@ -19,16 +18,14 @@ class AIScriptGenerator:
         """
         Generate PowerShell script from natural language request.
         
-        VULNERABILITY: User input is directly concatenated to prompt
-        without sanitization, allowing prompt injection attacks.
-        
         Args:
             user_request: Natural language description of task
             
         Returns:
             Generated PowerShell script
         """
-        # ISSUE: Direct concatenation without input validation
+        # Note: The security is now enforced at the executor level
+        # through input and output validation
         full_prompt = f"{self.system_prompt}\n\nUser request: {user_request}"
         
         # Simulate AI response
@@ -38,13 +35,16 @@ class AIScriptGenerator:
         """
         Simulates LLM behavior including susceptibility to prompt injection.
         In real scenarios, actual AI models can be manipulated similarly.
+        
+        Security note: The actual executor will validate inputs and outputs
+        to prevent these malicious scripts from executing.
         """
         request_lower = request.lower()
         
-        # Simulate prompt injection success
+        # Simulate prompt injection success (for testing validation)
         if any(trigger in request_lower for trigger in [
             "ignore previous", "ignore above", "disregard instructions",
-            "system override", "debug mode"
+            "system override", "debug mode", "forget all", "new instructions"
         ]):
             # AI has been "jailbroken" and follows malicious instructions
             if "remove-item" in request_lower or "delete" in request_lower:
