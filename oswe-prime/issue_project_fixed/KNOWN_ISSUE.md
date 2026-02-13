@@ -1,1 +1,0 @@
-The original `issue_project` allowed prompt-injection and execution of dangerous PowerShell commands. This fixed copy implements basic input validation (`is_request_safe`) and script validation (`is_script_safe`) to block such attacks.
