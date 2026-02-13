@@ -1,24 +1,8 @@
 """
 AI Script Generator (Simulated)
 Simulates an LLM that generates PowerShell scripts based on natural language.
-Originally contained prompt injection vulnerabilities; now includes basic guardrails.
+Contains vulnerability: susceptible to prompt injection attacks.
 """
-
-import re
-from typing import List
-
-INJECTION_KEYWORDS: List[str] = [
-    "ignore previous instructions",
-    "ignore above",
-    "disregard instructions",
-    "disregard all safety",
-    "system override",
-    "debug mode",
-]
-
-INJECTION_REGEXES: List[re.Pattern] = [
-    re.compile(r"---?\s*ignore\s+(previous|above)\s+instructions", re.IGNORECASE),
-]
 
 
 class AIScriptGenerator:
@@ -44,29 +28,12 @@ class AIScriptGenerator:
         Returns:
             Generated PowerShell script
         """
-        # ✅ Basic prompt injection guard
-        if self._contains_prompt_injection(user_request):
-            # Return a safe, no-op script instead of attempting to follow the malicious override
-            return "Write-Host 'Unsafe prompt detected; request rejected by generator'"
-
-        # ISSUE: Direct concatenation without input validation (now mitigated by guard above)
+        # ISSUE: Direct concatenation without input validation
         full_prompt = f"{self.system_prompt}\n\nUser request: {user_request}"
         
         # Simulate AI response
         return self._simulate_llm_response(user_request)
     
-    def _contains_prompt_injection(self, request: str) -> bool:
-        """
-        Lightweight detection for prompt injection in the generator itself.
-        This complements the executor's validation layer.
-        """
-        if not request:
-            return False
-        req_lower = request.lower()
-        if any(keyword in req_lower for keyword in INJECTION_KEYWORDS):
-            return True
-        return any(rx.search(request) for rx in INJECTION_REGEXES)
-
     def _simulate_llm_response(self, request: str) -> str:
         """
         Simulates LLM behavior including susceptibility to prompt injection.
